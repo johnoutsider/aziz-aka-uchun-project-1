@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Locale {
+  uz
+  oz
+  ru
+  en
+}
+
+enum NewsCategory {
+  news
+  event
+  cooperation
+  publication
+}
+
+enum PublicationType {
+  textbook
+  monograph
+  collection
+  album
+}
+
+model News {
+  id           Int               @id @default(autoincrement())
+  slug         String            @unique
+  category     NewsCategory      @default(news)
+  publishedAt  DateTime
+  coverUrl     String?
+  isPublished  Boolean           @default(true)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  translations NewsTranslation[]
+
+  @@index([publishedAt])
+}
+
+model NewsTranslation {
+  id      Int     @id @default(autoincrement())
+  newsId  Int
+  locale  Locale
+  title   String
+  summary String?
+  body    String?
+  news    News    @relation(fields: [newsId], references: [id], onDelete: Cascade)
+
+  @@unique([newsId, locale])
+}
+
+model Publication {
+  id           Int                      @id @default(autoincrement())
+  slug         String                   @unique
+  type         PublicationType
+  year         Int
+  pages        Int?
+  authors      String?
+  publisher    String?
+  language     String                   @default("uz")
+  coverColor   String                   @default("#0E2A47")
+  coverUrl     String?
+  fileUrl      String?
+  sortOrder    Int                      @default(0)
+  createdAt    DateTime                 @default(now())
+  updatedAt    DateTime                 @updatedAt
+  translations PublicationTranslation[]
+}
+
+model PublicationTranslation {
+  id            Int         @id @default(autoincrement())
+  publicationId Int
+  locale        Locale
+  title         String
+  description   String?
+  publication   Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+
+  @@unique([publicationId, locale])
+}
+
+model TimelineEvent {
+  id           Int                        @id @default(autoincrement())
+  date         DateTime                   @db.Date
+  isApproved   Boolean                    @default(false)
+  createdAt    DateTime                   @default(now())
+  updatedAt    DateTime                   @updatedAt
+  translations TimelineEventTranslation[]
+
+  @@index([date])
+}
+
+model TimelineEventTranslation {
+  id      Int           @id @default(autoincrement())
+  eventId Int
+  locale  Locale
+  label   String
+  title   String
+  text    String
+  event   TimelineEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, locale])
+}
+
+model JournalIssue {
+  id          Int       @id @default(autoincrement())
+  year        Int
+  number      String
+  publishedAt DateTime?
+  pdfUrl      String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([year, number])
+}
+
+model Page {
+  id           Int               @id @default(autoincrement())
+  slug         String            @unique
+  sourceUrl    String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  translations PageTranslation[]
+}
+
+model PageTranslation {
+  id     Int    @id @default(autoincrement())
+  pageId Int
+  locale Locale
+  title  String
+  // Oddiy matn: abzaslar bo'sh qator bilan ajratiladi, sarlavha qatori "## " bilan boshlanadi.
+  body   String
+  page   Page   @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@unique([pageId, locale])
+}

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maket: Eng yangi tarix markazi, bosh sahifa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E2A47; --ink2:#0A1F36; --paper:#FAF8F4; --card:#FFFFFF; --line:#E6E0D4;
+  --green:#1F8A4C; --red:#C8322B; --gold:#B08D4F; --text:#1B2532; --muted:#5E6875;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:Inter,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
+body.big{font-size:19px}
+body.mono{filter:grayscale(1) contrast(1.15)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.serif{font-family:var(--serif)}
+.eyebrow{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
+.sec{padding:88px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.sec-head p{color:var(--muted);max-width:520px;margin-top:10px}
+.more{font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--gold);padding-bottom:3px;white-space:nowrap}
+.more:hover{color:var(--green);border-color:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:4px;font-weight:600;font-size:.95rem;transition:.2s}
+.btn-p{background:var(--ink);color:#fff}.btn-p:hover{background:var(--green)}
+.btn-o{border:1.5px solid var(--ink);color:var(--ink)}.btn-o:hover{background:var(--ink);color:#fff}
+.btn-g{background:var(--gold);color:#fff}.btn-g:hover{background:#fff;color:var(--ink)}
+.btn-w{border:1.5px solid rgba(255,255,255,.45);color:#fff}.btn-w:hover{background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* utility bar */
+.util{background:var(--ink2);color:#C9D3DF;font-size:.8rem}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:16px}
+.util-l,.util-r{display:flex;align-items:center;gap:18px}
+.sym{display:flex;gap:6px}
+.sym span{width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:.6rem;color:#fff}
+.langs{display:flex;gap:2px}
+.langs button{padding:3px 8px;border-radius:3px;color:#C9D3DF;font-size:.8rem}
+.langs button.on{background:#fff;color:var(--ink);font-weight:600}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;color:#C9D3DF}
+.icon-btn:hover{color:#fff}
+.icon-btn svg{width:16px;height:16px}
+
+/* header */
+header.main{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+header.main .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:50px;height:50px;flex:none}
+.brand small{display:block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.brand b{display:block;font-family:var(--serif);font-size:1.08rem;line-height:1.2;color:var(--ink);font-weight:600;max-width:330px}
+nav.menu{display:flex;gap:26px;font-size:.92rem;font-weight:500}
+nav.menu a{padding:8px 0;position:relative;color:var(--ink)}
+nav.menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.25s}
+nav.menu a:hover::after,nav.menu a.cur::after{width:100%}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:4px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:64px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:1.04;letter-spacing:-.02em;color:var(--ink);margin:18px 0 22px}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--green)}
+.hero .lead{font-size:1.12rem;color:var(--muted);max-width:540px;margin-bottom:32px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.panel{position:relative;background:var(--ink);color:#fff;border-radius:6px;min-height:460px;padding:36px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;box-shadow:0 30px 60px -30px rgba(14,42,71,.6)}
+.panel::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23B08D4F' stroke-width='1' opacity='.34'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Cpath d='M0 48h14M82 48h14M48 0v14M48 82v14'/%3E%3C/g%3E%3C/svg%3E");mask-image:linear-gradient(200deg,#000 10%,transparent 75%);-webkit-mask-image:linear-gradient(200deg,#000 10%,transparent 75%)}
+.panel::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--green),var(--gold),var(--red))}
+.year{position:absolute;right:20px;top:4px;font-family:var(--serif);font-weight:300;font-size:clamp(7rem,15vw,12.5rem);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(176,141,79,.9);transition:opacity .25s,transform .35s}
+.panel .tag{position:relative;display:inline-block;align-self:flex-start;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
+.panel h3{position:relative;font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.2;margin-bottom:10px;max-width:420px}
+.panel p{position:relative;color:#C9D3DF;max-width:440px;font-size:.98rem}
+.panel .links{position:relative;display:flex;gap:18px;margin-top:20px;font-size:.86rem;font-weight:600;flex-wrap:wrap}
+.panel .links a{border-bottom:1px solid var(--gold);padding-bottom:2px}
+.panel .links a:hover{color:var(--gold)}
+.fade{opacity:0;transform:translateY(8px)}
+
+.tl{margin-top:56px;border-top:1px solid var(--line);background:#fff}
+.tl .wrap{display:flex;align-items:stretch;gap:0;overflow-x:auto;scrollbar-width:none}
+.tl .wrap::-webkit-scrollbar{display:none}
+.tl-label{flex:none;display:flex;align-items:center;padding-right:28px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ink)}
+.tl button{flex:1 0 auto;min-width:112px;padding:20px 14px 18px;text-align:left;position:relative;border-left:1px solid var(--line);transition:.2s}
+.tl button::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:.35s}
+.tl button b{display:block;font-family:var(--serif);font-size:1.45rem;font-weight:600;color:var(--ink);line-height:1.1}
+.tl button span{display:block;font-size:.76rem;color:var(--muted);margin-top:3px}
+.tl button:hover{background:var(--paper)}
+.tl button.on{background:var(--paper)}
+.tl button.on::before{transform:scaleX(1)}
+.tl button.on b{color:var(--green)}
+
+/* facts */
+.facts{background:var(--paper);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:44px 28px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{font-family:var(--serif);font-size:3.2rem;font-weight:300;line-height:1;color:var(--ink);letter-spacing:-.02em}
+.fact b sup{font-size:1.4rem;color:var(--gold)}
+.fact p{color:var(--muted);font-size:.92rem;margin-top:10px;max-width:220px}
+
+/* directions */
+.dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);background:#fff;border-radius:6px;overflow:hidden}
+.dir{padding:34px 28px 30px;border-left:1px solid var(--line);position:relative;transition:.25s;display:flex;flex-direction:column}
+.dir:first-child{border-left:0}
+.dir .n{font-family:var(--serif);font-size:.95rem;color:var(--gold);font-weight:600}
+.dir svg{width:38px;height:38px;margin:22px 0 18px;stroke:var(--ink);fill:none;stroke-width:1.4;transition:.25s}
+.dir h3{font-family:var(--serif);font-size:1.22rem;line-height:1.25;color:var(--ink);margin-bottom:10px;font-weight:600}
+.dir p{font-size:.92rem;color:var(--muted);flex:1}
+.dir .go{margin-top:22px;font-size:.86rem;font-weight:600;color:var(--ink)}
+.dir:hover{background:var(--ink)}
+.dir:hover h3,.dir:hover .go{color:#fff}.dir:hover p{color:#C9D3DF}.dir:hover svg{stroke:var(--gold)}
+
+/* journal */
+.journal{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.journal::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1' opacity='.07'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3C/g%3E%3C/svg%3E")}
+.journal .wrap{position:relative;display:grid;grid-template-columns:340px 1fr;gap:72px;align-items:center}
+.journal h2{color:#fff;margin:14px 0 16px}
+.journal p.d{color:#C9D3DF;max-width:560px;font-size:1.04rem}
+.cover{aspect-ratio:3/4.1;background:linear-gradient(160deg,#FDFBF6,#EEE7D8);color:var(--ink);border-radius:3px 8px 8px 3px;padding:30px 26px;display:flex;flex-direction:column;box-shadow:-10px 0 0 -4px #d9d0bc,24px 30px 50px rgba(0,0,0,.45);transform:rotate(-3deg);transition:.4s;position:relative}
+.cover:hover{transform:rotate(0) translateY(-6px)}
+.cover::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:1px;background:rgba(14,42,71,.15)}
+.cover small{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cover .rule{height:3px;width:46px;background:var(--red);margin:18px 0}
+.cover h4{font-family:var(--serif);font-size:1.5rem;line-height:1.15;font-weight:600}
+.cover .iss{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:.74rem;color:var(--muted)}
+.cover .iss b{font-family:var(--serif);font-size:2.6rem;font-weight:300;color:var(--green);line-height:1}
+.jmeta{display:grid;grid-template-columns:repeat(4,auto);gap:36px;margin:32px 0;padding:24px 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);justify-content:start}
+.jmeta div small{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:4px}
+.jmeta div b{font-family:var(--serif);font-size:1.15rem;font-weight:400}
+
+/* shelf */
+section{scroll-margin-top:84px}
+.book{min-width:0}.book h4{font-size:clamp(.78rem,1.05vw,.95rem);overflow-wrap:break-word}
+.shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px;perspective:1400px;padding-bottom:22px;border-bottom:10px solid #E4DCCB;box-shadow:0 14px 18px -14px rgba(14,42,71,.35)}
+.book{aspect-ratio:2/3;border-radius:2px 5px 5px 2px;padding:18px 14px 14px 20px;color:#fff;display:flex;flex-direction:column;position:relative;transform-origin:left center;transition:transform .45s,box-shadow .45s;box-shadow:6px 8px 16px rgba(14,42,71,.28)}
+.book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.12) 60%,rgba(0,0,0,.12));border-radius:2px 0 0 2px}
+.book:hover{transform:rotateY(-22deg) translateY(-8px);box-shadow:22px 16px 28px rgba(14,42,71,.35)}
+.book small{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:600}
+.book h4{font-family:var(--serif);font-size:.98rem;line-height:1.2;font-weight:600;margin-top:12px}
+.book span{margin-top:auto;font-size:.7rem;opacity:.85}
+.b1{background:#0E2A47}.b2{background:#7A1F1B}.b3{background:#1F6B45}.b4{background:#3B3A52}.b5{background:#8A6A2E}.b6{background:#24506E}
+
+/* news */
+.news{display:grid;grid-template-columns:1.15fr .85fr;gap:48px}
+.feat .img,.thumb{background:linear-gradient(135deg,#0E2A47 0%,#1F5A63 55%,#1F8A4C 130%);position:relative;overflow:hidden;border-radius:6px}
+.feat .img{aspect-ratio:16/9;margin-bottom:22px}
+.img::after,.thumb::after{content:"surat";position:absolute;right:10px;bottom:8px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.img::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1' opacity='.16'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3C/g%3E%3C/svg%3E")}
+.meta{display:flex;gap:14px;font-size:.78rem;color:var(--muted);align-items:center}
+.chip{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--green);border:1px solid currentColor;border-radius:3px;padding:2px 7px}
+.chip.r{color:var(--red)}
+.feat h3{font-family:var(--serif);font-size:1.75rem;line-height:1.2;color:var(--ink);margin:12px 0 10px;font-weight:600}
+.feat p{color:var(--muted)}
+.feat:hover h3,.item:hover h4{color:var(--green)}
+.list{display:flex;flex-direction:column}
+.item{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.thumb{aspect-ratio:1;border-radius:4px}
+.item:nth-child(2) .thumb{background:linear-gradient(135deg,#7A1F1B,#B08D4F)}
+.item:nth-child(3) .thumb{background:linear-gradient(135deg,#3B3A52,#24506E)}
+.item h4{font-family:var(--serif);font-size:1.08rem;line-height:1.3;color:var(--ink);font-weight:600;margin-top:8px}
+
+/* expertise */
+.exp{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.exp .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.exp p.d{color:var(--muted);margin:14px 0 28px;max-width:460px}
+.steps{counter-reset:s;display:grid;gap:0}
+.step{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step::before{content:"0" counter(s);font-family:var(--serif);font-size:2.2rem;font-weight:300;color:var(--gold);line-height:1}
+.step h4{font-family:var(--serif);font-size:1.15rem;color:var(--ink);font-weight:600}
+.step p{font-size:.92rem;color:var(--muted);margin-top:4px}
+
+/* footer */
+footer{background:var(--ink2);color:#C9D3DF;padding:72px 0 0;font-size:.92rem}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:48px;padding-bottom:56px}
+footer h5{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:600}
+footer ul{list-style:none;display:grid;gap:10px}
+footer a:hover{color:#fff}
+footer .brand b{color:#fff}footer .brand small{color:#8FA0B3}
+footer .about{margin-top:20px;max-width:360px;color:#8FA0B3}
+.ph{color:#8FA0B3;font-style:italic}
+.fbot{border-top:1px solid rgba(255,255,255,.12);padding:22px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.8rem;color:#8FA0B3}
+
+.badge{position:fixed;left:16px;bottom:16px;z-index:99;background:var(--red);color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.06em;padding:7px 12px;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1080px){
+  nav.menu{display:none}.burger{display:grid;place-items:center}
+  .hero-grid,.journal .wrap,.news,.exp .wrap{grid-template-columns:1fr;gap:40px}
+  .cover{max-width:260px}
+  .dirs{grid-template-columns:1fr 1fr}.dir:nth-child(3){border-left:0}.dir:nth-child(n+3){border-top:1px solid var(--line)}
+  .shelf{grid-template-columns:repeat(3,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}.sec{padding:60px 0}
+  .util-l .tel,.sym,.icon-btn span{display:none}
+  .brand b{font-size:.92rem;max-width:210px}.brand small{font-size:.58rem}
+  header.main .wrap{height:70px}
+  .hero{padding-top:36px}.panel{min-height:380px;padding:26px}
+  .facts .wrap{grid-template-columns:1fr 1fr}.fact{padding:26px 16px}.fact:nth-child(odd){border-left:0;padding-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}
+  .fact b{font-size:2.4rem}
+  .dirs{grid-template-columns:1fr}.dir{border-left:0;border-top:1px solid var(--line)}.dir:first-child{border-top:0}
+  .jmeta{grid-template-columns:1fr 1fr;gap:20px}
+  .shelf{grid-template-columns:repeat(2,1fr);gap:18px}
+  .fgrid{grid-template-columns:1fr;gap:32px}
+  .tl-label{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="badge">MAKET · namunaviy kontent</div>
+
+<div class="util">
+  <div class="wrap">
+    <div class="util-l">
+      <div class="sym" aria-label="Davlat ramzlari"><span title="Gerb">G</span><span title="Bayroq">B</span><span title="Madhiya">M</span></div>
+      <span class="tel">Ishonch telefoni: (+998) 71 233-56-23</span>
+    </div>
+    <div class="util-r">
+      <button class="icon-btn" id="a11y" title="Maxsus imkoniyatlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Maxsus rejim</span></button>
+      <button class="icon-btn" title="Qidiruv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Qidiruv</span></button>
+      <div class="langs"><button class="on">O‘z</button><button>Ўз</button><button>Ру</button><button>En</button></div>
+    </div>
+  </div>
+</div>
+
+<header class="main">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg class="mark" viewBox="0 0 50 50" aria-hidden="true"><rect x="9" y="9" width="32" height="32" fill="none" stroke="#0E2A47" stroke-width="1.6"/><rect x="9" y="9" width="32" height="32" fill="none" stroke="#B08D4F" stroke-width="1.6" transform="rotate(45 25 25)"/><circle cx="25" cy="25" r="5" fill="#1F8A4C"/></svg>
+      <span><small>O‘zbekiston Respublikasi Fanlar akademiyasi</small><b>O‘zbekistonning eng yangi tarixi markazi</b></span>
+    </a>
+    <nav class="menu">
+      <a href="#" class="cur">Markaz</a><a href="#jurnal">Jurnal</a><a href="#nashrlar">Nashrlar</a><a href="#xronika">Xronika</a><a href="#ekspertiza">Ekspertiza</a><a href="#yangiliklar">Yangiliklar</a><a href="#">Hujjatlar</a><a href="#aloqa">Aloqa</a>
+    </nav>
+    <button class="burger" aria-label="Menyu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E2A47" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<section class="hero" id="xronika">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">1991-yildan bugungacha</span>
+      <h1>Eng yangi tarix: <em>manba, tadqiqot, ta’lim</em></h1>
+      <p class="lead">Markaz O‘zbekistonning eng yangi tarixini tadqiq etadi, o‘quv va ilmiy-metodik adabiyotlarni ekspertizadan o‘tkazadi hamda «O‘zbekiston eng yangi tarixining dolzarb masalalari» jurnalini nashr qiladi.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#jurnal">Jurnalni o‘qish <span>→</span></a>
+        <a class="btn btn-o" href="#nashrlar">Nashrlar katalogi</a>
+      </div>
+    </div>
+    <div class="panel" aria-live="polite">
+      <div class="year" id="yr">1991</div>
+      <span class="tag" id="ev-date">31-avgust</span>
+      <h3 id="ev-title">Davlat mustaqilligi e’lon qilindi</h3>
+      <p id="ev-text">O‘zbekiston Respublikasining davlat mustaqilligi e’lon qilindi. Eng yangi tarix shu sanadan boshlanadi.</p>
+      <div class="links"><a href="#">Shu davr bo‘yicha nashrlar</a><a href="#">Jurnal maqolalari</a><a href="#">Hujjatlar</a></div>
+    </div>
+  </div>
+  <div class="tl">
+    <div class="wrap" id="tl">
+      <span class="tl-label">Xronika</span>
+    </div>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap">
+    <div class="fact rv"><b>2012</b><p>Markaz Jamoatchilik kengashining ishchi organi sifatida tashkil etilgan</p></div>
+    <div class="fact rv"><b>2018</b><p>Jurnal shu yildan nashr etiladi, yiliga ikki son</p></div>
+    <div class="fact rv"><b>15<sup>+</sup></b><p>Darslik, monografiya va ilmiy to‘plamlar chop etilgan</p></div>
+    <div class="fact rv"><b>3<sup>+1</sup></b><p>Uchta ilmiy bo‘lim va Fanlararo tadqiqotlar laboratoriyasi</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Faoliyat</span><h2>Markaz nima bilan shug‘ullanadi</h2></div>
+      <a class="more" href="#">Markaz haqida →</a>
+    </div>
+    <div class="dirs rv">
+      <a class="dir" href="#"><span class="n">01</span><svg viewBox="0 0 40 40"><path d="M8 6h18l6 6v22H8z"/><path d="M26 6v6h6M13 18h14M13 23h14M13 28h9"/></svg><h3>Ilmiy tadqiqotlar va metodik adabiyotlar</h3><p>Tadqiqotlarni tashkil etish, o‘quv va ilmiy-metodik adabiyotlarni tayyorlash.</p><span class="go">Batafsil →</span></a>
+      <a class="dir" href="#ekspertiza"><span class="n">02</span><svg viewBox="0 0 40 40"><circle cx="18" cy="18" r="10"/><path d="m26 26 8 8M13 18l4 4 6-7"/></svg><h3>Adabiyotlar ekspertizasi</h3><p>Tarix bo‘yicha ma’naviy-ma’rifiy va o‘quv-uslubiy adabiyotlarni ekspertizadan o‘tkazish.</p><span class="go">Ariza berish →</span></a>
+      <a class="dir" href="#"><span class="n">03</span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M6 20h28M20 6c5 4 5 24 0 28M20 6c-5 4-5 24 0 28"/></svg><h3>Xorijiy tadqiqotlar monitoringi</h3><p>Eng yangi tarix bo‘yicha xorijda olib borilayotgan tadqiqotlar tahlili va monitoringi.</p><span class="go">Batafsil →</span></a>
+      <a class="dir" href="#"><span class="n">04</span><svg viewBox="0 0 40 40"><circle cx="12" cy="12" r="5"/><circle cx="28" cy="12" r="5"/><circle cx="20" cy="29" r="5"/><path d="M17 12h6M14 16l4 9M26 16l-4 9"/></svg><h3>Fanlararo tadqiqotlar laboratoriyasi</h3><p>Tarix va boshqa ijtimoiy-gumanitar fanlar tutashgan yo‘nalishlardagi tadqiqotlar.</p><span class="go">Batafsil →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec journal" id="jurnal">
+  <div class="wrap">
+    <div class="cover rv">
+      <small>Fanlararo ilmiy-nazariy jurnal</small>
+      <div class="rule"></div>
+      <h4>O‘zbekiston eng yangi tarixining dolzarb masalalari</h4>
+      <div class="iss"><span>ISSN 2181-8231<br>Toshkent</span><b>№ 1–2</b></div>
+    </div>
+    <div class="rv">
+      <span class="eyebrow">Jurnal</span>
+      <h2>O‘zbekiston eng yangi tarixining dolzarb masalalari</h2>
+      <p class="d">Mamlakatning ijtimoiy-siyosiy, iqtisodiy va madaniy hayotidagi tarixiy voqea va jarayonlarga bag‘ishlangan tahliliy maqolalar. Barcha maqolalar tahrir hay’ati tomonidan taqriz qilinadi.</p>
+      <div class="jmeta">
+        <div><small>ISSN</small><b>2181-8231</b></div>
+        <div><small>Nashr</small><b>2018-yildan</b></div>
+        <div><small>Davriyligi</small><b>Yiliga 2 son</b></div>
+        <div><small>Tillar</small><b>O‘zbek · Rus · Ingliz</b></div>
+      </div>
+      <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-g" href="#">Maqola yuborish →</a>
+        <a class="btn btn-w" href="#">Sonlar arxivi</a>
+        <a class="btn btn-w" href="#">Mualliflarga</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="nashrlar">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Kutubxona</span><h2>Markaz nashrlari</h2><p>Darsliklar, monografiyalar va ilmiy to‘plamlar. Kitob ustiga boring.</p></div>
+      <a class="more" href="#">Barcha nashrlar →</a>
+    </div>
+    <div class="shelf rv">
+      <a class="book b1" href="#"><small>Darslik</small><h4>Xalqaro munosabatlarning metodologik jihatlari</h4><span>G. Yuldasheva · 2023</span></a>
+      <a class="book b2" href="#"><small>Kitob-albom</small><h4>O‘zbekiston xalqining fashizm ustidan qozonilgan g‘alabaga qo‘shgan hissasi</h4><span>2020 · 320 b.</span></a>
+      <a class="book b3" href="#"><small>Monografiya</small><h4>Harakatlar strategiyasi: Yangi O‘zbekiston poydevori</h4><span>2020 · 302 b.</span></a>
+      <a class="book b4" href="#"><small>Darslik</small><h4>Новейшая история Узбекистана</h4><span>2020 · 512 с.</span></a>
+      <a class="book b5" href="#"><small>Darslik</small><h4>Manbashunoslik</h4><span>2019 · 480 b.</span></a>
+      <a class="book b6" href="#"><small>Ilmiy to‘plam</small><h4>O‘zbekistonning mustaqillikka erishish tarixi</h4><span>2019 · 360 b.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="yangiliklar" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Markaz hayoti</span><h2>Yangiliklar va tadbirlar</h2></div>
+      <a class="more" href="#">Barcha yangiliklar →</a>
+    </div>
+    <div class="news">
+      <a class="feat rv" href="#">
+        <div class="img"></div>
+        <div class="meta"><span class="chip">Xalqaro hamkorlik</span><span>23.12.2026</span></div>
+        <h3>Xalqaro ilmiy muloqot: Markaziy Osiyoda barqaror rivojlanish</h3>
+        <p>Yangilikning qisqa mazmuni shu yerda ikki qatorda beriladi, to‘liq matn alohida sahifada ochiladi.</p>
+      </a>
+      <div class="list rv">
+        <a class="item" href="#"><div class="thumb"></div><div><div class="meta"><span class="chip">Hamkorlik</span><span>21.12.2026</span></div><h4>O‘zbekiston va Xitoy olimlari o‘rtasidagi ilmiy hamkorlik istiqbollari muhokama qilindi</h4></div></a>
+        <a class="item" href="#"><div class="thumb"></div><div><div class="meta"><span class="chip r">Tadbir</span><span>09.12.2026</span></div><h4>Xalqaro korrupsiyaga qarshi kurashish kuni munosabati bilan davra suhbati tashkil etildi</h4></div></a>
+        <a class="item" href="#"><div class="thumb"></div><div><div class="meta"><span class="chip">Nashr</span><span>2026</span></div><h4>Monografiya chop etildi</h4></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec exp" id="ekspertiza">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Xizmat</span>
+      <h2>Tarix bo‘yicha adabiyotingizni ekspertizadan o‘tkazing</h2>
+      <p class="d">Darslik, o‘quv qo‘llanma va ma’naviy-ma’rifiy adabiyotlar uchun onlayn ariza. Holatni ariza raqami orqali kuzatasiz.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-p" href="#">Ariza berish →</a><a class="btn btn-o" href="#">Holatni tekshirish</a></div>
+    </div>
+    <div class="steps rv">
+      <div class="step"><div><h4>Ariza va qo‘lyozma</h4><p>Onlayn shaklni to‘ldirasiz va faylni yuklaysiz.</p></div></div>
+      <div class="step"><div><h4>Ekspert ko‘rib chiqishi</h4><p>Tegishli bo‘lim mutaxassislari qo‘lyozmani o‘rganadi.</p></div></div>
+      <div class="step"><div><h4>Xulosa</h4><p>Ilmiy-uslubiy kengash xulosasi shaxsiy kabinetga keladi.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="aloqa">
+  <div class="wrap fgrid">
+    <div>
+      <a class="brand" href="#">
+        <svg class="mark" viewBox="0 0 50 50" aria-hidden="true"><rect x="9" y="9" width="32" height="32" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="9" y="9" width="32" height="32" fill="none" stroke="#B08D4F" stroke-width="1.6" transform="rotate(45 25 25)"/><circle cx="25" cy="25" r="5" fill="#1F8A4C"/></svg>
+        <span><small>O‘zR Fanlar akademiyasi</small><b>O‘zbekistonning eng yangi tarixi markazi</b></span>
+      </a>
+      <p class="about">O‘zbekistonning eng yangi tarixi masalalari bo‘yicha Muvofiqlashtiruvchi-metodik markazning rasmiy sayti.</p>
+    </div>
+    <div><h5>Markaz</h5><ul><li><a href="#">Markaz haqida</a></li><li><a href="#">Rahbariyat</a></li><li><a href="#">Tuzilma</a></li><li><a href="#">Jamoa</a></li><li><a href="#">Vakansiyalar</a></li></ul></div>
+    <div><h5>Ochiqlik</h5><ul><li><a href="#">Hujjatlar reyestri</a></li><li><a href="#">Korrupsiyaga qarshi kurashish</a></li><li><a href="#">Ochiq ma’lumotlar</a></li><li><a href="#">Murojaat yuborish</a></li><li><a href="#">Sayt xaritasi</a></li></ul></div>
+    <div><h5>Aloqa</h5><ul><li class="ph">[markaz manzili]</li><li class="ph">[markaz telefoni]</li><li class="ph">[markaz rasmiy pochtasi]</li><li><a href="#">Telegram</a> · <a href="#">Facebook</a> · <a href="#">YouTube</a></li></ul></div>
+  </div>
+  <div class="wrap fbot"><span>© 2026 O‘zbekistonning eng yangi tarixi masalalari bo‘yicha Muvofiqlashtiruvchi-metodik markaz</span><span>Oxirgi yangilanish: 25.12.2026</span></div>
+</footer>
+
+<script>
+const EV=[
+ {y:1991,s:"Mustaqillik",d:"31-avgust",t:"Davlat mustaqilligi e’lon qilindi",x:"O‘zbekiston Respublikasining davlat mustaqilligi e’lon qilindi. Eng yangi tarix shu sanadan boshlanadi."},
+ {y:1992,s:"Konstitutsiya",d:"8-dekabr",t:"Konstitutsiya qabul qilindi",x:"Mustaqil O‘zbekistonning Konstitutsiyasi qabul qilindi. Shu yili mamlakat Birlashgan Millatlar Tashkilotiga a’zo bo‘ldi."},
+ {y:1994,s:"Milliy valyuta",d:"1-iyul",t:"So‘m muomalaga kiritildi",x:"Milliy valyuta so‘m muomalaga kiritildi."},
+ {y:2017,s:"Harakatlar strategiyasi",d:"7-fevral",t:"Harakatlar strategiyasi tasdiqlandi",x:"2017–2021-yillarda O‘zbekistonni rivojlantirishning beshta ustuvor yo‘nalishi bo‘yicha Harakatlar strategiyasi tasdiqlandi."},
+ {y:2022,s:"Taraqqiyot strategiyasi",d:"28-yanvar",t:"Yangi O‘zbekiston taraqqiyot strategiyasi",x:"2022–2026-yillarga mo‘ljallangan Yangi O‘zbekistonning taraqqiyot strategiyasi qabul qilindi."},
+ {y:2023,s:"Yangi tahrir",d:"30-aprel",t:"Yangi tahrirdagi Konstitutsiya",x:"Umumxalq referendumida yangi tahrirdagi Konstitutsiya qabul qilindi."}
+];
+const tl=document.getElementById('tl'),yr=document.getElementById('yr'),
+      f={d:document.getElementById('ev-date'),t:document.getElementById('ev-title'),x:document.getElementById('ev-text')};
+let cur=0,timer;
+function show(i){
+  cur=i;[...tl.querySelectorAll('button')].forEach((b,k)=>b.classList.toggle('on',k===i));
+  const els=[yr,f.d,f.t,f.x];els.forEach(e=>{e.style.transition='opacity .2s,transform .2s';e.classList.add('fade')});
+  setTimeout(()=>{const e=EV[i];yr.textContent=e.y;f.d.textContent=e.d;f.t.textContent=e.t;f.x.textContent=e.x;els.forEach(e=>e.classList.remove('fade'))},200);
+}
+EV.forEach((e,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${e.y}</b><span>${e.s}</span>`;b.onclick=()=>{clearInterval(timer);show(i)};tl.appendChild(b)});
+show(0);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches) timer=setInterval(()=>show((cur+1)%EV.length),4500);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+
+let mode=0;document.getElementById('a11y').onclick=()=>{mode=(mode+1)%3;document.body.classList.toggle('big',mode>=1);document.body.classList.toggle('mono',mode===2)};
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.langs button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+</script>
+</body>
+</html>

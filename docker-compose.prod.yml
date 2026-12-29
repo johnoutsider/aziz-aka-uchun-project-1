@@ -1,0 +1,51 @@
+# Serverda ishga tushirish: docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tmarkaz
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD kerak}
+      POSTGRES_DB: tmarkaz
+    volumes:
+      - tmarkaz_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tmarkaz -d tmarkaz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      PORT: 4100
+      WEB_ORIGIN: ${SITE_ORIGIN:-http://localhost:3100}
+    working_dir: /app/apps/api
+    command: sh -c "export DATABASE_URL=$$(node scripts/db-url.mjs) && npx prisma migrate deploy && node dist/main"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4100/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_URL: http://api:4100/api
+    working_dir: /app/apps/web
+    # Sahifalar yig‘ilishda API'dan ma’lumot oladi, shuning uchun yig‘ish konteyner ishga tushganda bajariladi
+    command: sh -c "npx next build && npx next start -p 3100"
+    ports:
+      - "${WEB_BIND:-127.0.0.1:3100}:3100"
+
+volumes:
+  tmarkaz_pg:
