@@ -49,3 +49,9 @@ Ro‘yxat va yozuvlar `apps/web/src/lib/i18n.ts` dagi `vhero.clips` da. Markazni
 ## Yangi alifbo
 
 Matnlar manbada amaldagi lotin yozuvida (o‘, g‘, sh, ch) saqlanadi; saytda ko‘rsatishda `apps/web/src/lib/newuz.ts` ularni ö, ğ, ş, ç ga o‘giradi. Avvalgi yozuvga qaytish uchun shu fayldagi `NEW_ALPHABET` ni `false` qiling.
+
+## Serverga joylash
+
+Sayt serverda `/opt/tmarkaz` papkasida Docker bilan ishlaydi (`docker-compose.prod.yml`, sozlamalar `.env.prod` da, u git'ga kirmaydi).
+
+Yangilash: o'zgarishni `main` tarmog'iga yuklang. Server har 2 daqiqada GitHub'ni tekshiradi (`scripts/server-update.sh`, systemd `tmarkaz-update.timer`) va yangi commit bo'lsa saytni qayta yig'adi. Qayta yig'ish paytida sayt taxminan bir daqiqa ochilmaydi. Jurnal: `/var/log/tmarkaz-update.log`.
