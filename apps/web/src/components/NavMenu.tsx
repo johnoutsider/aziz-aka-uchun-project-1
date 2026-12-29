@@ -2,13 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Item = { path: string; label: string };
 
 export function NavMenu({ locale, items, menuLabel }: { locale: string; items: Item[]; menuLabel: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  // Shaffof sarlavha faqat bosh sahifada: ichki sahifalarda html ga "inner" sinfi qo‘yiladi
+  useEffect(() => {
+    document.documentElement.classList.toggle("inner", pathname !== `/${locale}` && pathname !== `/${locale}/`);
+  }, [pathname, locale]);
   return (
     <>
       <nav className={`menu ${open ? "open" : ""}`}>

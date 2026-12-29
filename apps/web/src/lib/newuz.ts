@@ -36,7 +36,8 @@ export function deepNewUz<T>(value: T, onlyKeys?: Set<string>, key?: string): T 
   if (typeof value === "string") {
     if (key && SKIP_KEYS.has(key)) return value;
     if (onlyKeys && !(key && onlyKeys.has(key))) return value;
-    if (/^(\/|#|https?:|tel:|mailto:)/.test(value)) return value;
+    // faqat yaxlit manzil yoki langar (bo‘sh joysiz) o‘zgarmaydi; "## sarlavha" kabi matnlar o‘giriladi
+    if (/^(\/\S*|#[\w-]*|https?:\S+|tel:\S+|mailto:\S+)$/.test(value)) return value;
     return toNewUz(value) as T;
   }
   if (Array.isArray(value)) return value.map((v) => deepNewUz(v, onlyKeys, key)) as T;

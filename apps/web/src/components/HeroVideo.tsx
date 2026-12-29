@@ -20,11 +20,14 @@ export function HeroVideo({ clips, pauseLabel, playLabel }: Props) {
   useEffect(() => {
     const root = document.documentElement;
     const onScroll = () => root.classList.toggle("scrolled", window.scrollY > 24);
+    // Boshqa sahifaga o‘tilganda bosh sahifa DOMda yashirin qolishi mumkin, shuning uchun holat sinf bilan belgilanadi
+    root.classList.remove("inner");
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
       root.classList.remove("scrolled");
+      root.classList.add("inner");
     };
   }, []);
 

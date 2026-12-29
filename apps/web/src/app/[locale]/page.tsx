@@ -87,7 +87,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="sec journal" id="jurnal">
+      <section className="sec journal scr scr-dark" id="jurnal">
         <div className="wrap">
           <div className="cover rv">
             <small>{t.journal.kind}</small>
@@ -108,15 +108,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               ))}
             </div>
             <div className="cta" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link className="btn btn-g" href={`/${locale}/jurnal/mualliflarga`}>{t.journal.submit} →</Link>
-              <Link className="btn btn-w" href={`/${locale}/jurnal`}>{t.journal.archive}</Link>
-              <Link className="btn btn-w" href={`/${locale}/jurnal/mualliflarga`}>{t.journal.authors}</Link>
+              <Link className="btn btn-grad" href={`/${locale}/jurnal/mualliflarga`}>{t.journal.submit} →</Link>
+              <Link className="btn btn-glass" href={`/${locale}/jurnal`}>{t.journal.archive}</Link>
+              <Link className="btn btn-glass" href={`/${locale}/jurnal/mualliflarga`}>{t.journal.authors}</Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="sec chron" id="xronika">
+      <section className="sec chron scr scr-light" id="xronika">
         <div className="wrap">
           <div className="sec-head rv">
             <div>
@@ -133,12 +133,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               ))}
             </ol>
           </div>
+        </div>
+      </section>
+
+      <section className="sec scr scr-dark newuz" id="yangi-ozbekiston">
+        <div className="wrap">
           <div className="era2 rv">
             <div className="era2-intro">
               <span className="badge2">{t.chron.era2Badge}</span>
               <h3>{t.chron.era2}</h3>
               <p>{t.chron.era2Text}</p>
-              <Link className="btn btn-light" href={`/${locale}/nashrlar`}>{t.chron.era2Link} <span>→</span></Link>
+              <Link className="btn btn-glass" href={`/${locale}/nashrlar`}>{t.chron.era2Link} <span>→</span></Link>
             </div>
             <ol className="era2-list">
               {modern.map((e) => {
@@ -155,18 +160,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="facts">
-        <div className="wrap">
-          {t.facts.map((f) => (
-            <div className="fact rv" key={f.text}>
-              <b>{f.value}{f.sup && <sup>{f.sup}</sup>}</b>
-              <p>{f.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="sec">
+      <section className="sec scr scr-light" id="faoliyat">
         <div className="wrap">
           <div className="sec-head rv">
             <div>
@@ -174,6 +168,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <h2>{t.activity.title}</h2>
             </div>
             <Link className="more" href={`/${locale}/markaz`}>{t.activity.about} →</Link>
+          </div>
+          <div className="factrow rv">
+            {t.facts.map((f) => (
+              <div className="fact" key={f.text}>
+                <b>{f.value}{f.sup && <sup>{f.sup}</sup>}</b>
+                <p>{f.text}</p>
+              </div>
+            ))}
           </div>
           <div className="dirs rv">
             {t.activity.items.map((it, i) => (
@@ -189,7 +191,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="sec" id="nashrlar">
+      <section className="sec scr scr-dark" id="nashrlar">
         <div className="wrap">
           <div className="sec-head rv">
             <div>
@@ -213,7 +215,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="sec" id="yangiliklar" style={{ paddingTop: 0 }}>
+      <section className="sec scr scr-light" id="yangiliklar">
         <div className="wrap">
           <div className="sec-head rv">
             <div>
@@ -254,14 +256,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="sec exp" id="ekspertiza">
+      <section className="sec exp scr scr-dark" id="ekspertiza">
         <div className="wrap">
           <div className="rv">
             <span className="eyebrow">{t.exp.eyebrow}</span>
             <h2>{t.exp.title}</h2>
             <p className="d">{t.exp.text}</p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <a className="btn btn-p" href="#aloqa">{t.exp.apply} →</a>
+              <a className="btn btn-grad" href="#aloqa">{t.exp.apply} →</a>
             </div>
           </div>
           <div className="steps rv">
